@@ -53,3 +53,18 @@ function paginaSiguiente(){
     }
 }
 document.getElementById("siguiente").addEventListener("click", paginaSiguiente);
+
+// 5 b y c
+
+function paginaAnterior(){
+    if(paginaActual > 0){
+        paginaActual = paginaActual - 1;
+        mostrarCartas();
+    }else{
+        alert("No hay cartas anteriores");
+    }
+}
+document.getElementById("anterior").addEventListener("click", paginaAnterior);
+
+
+cargarCartas();
