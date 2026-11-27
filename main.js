@@ -41,3 +41,15 @@ function mostrarCartas(){
         contenedor.appendChild(cartas[i].createHtmlElement());
     }
 }
+
+// 5 a y c 
+function paginaSiguiente(){
+    if(paginaActual < paginas.length - 1){
+        // esta pagina ya la habia traido antes
+        paginaActual = paginaActual + 1;
+        mostrarCartas();
+    }else{
+        cargarCartas();
+    }
+}
+document.getElementById("siguiente").addEventListener("click", paginaSiguiente);
