@@ -55,5 +55,23 @@ class Carta{
         return div;
     }
 
-    
+    // 7
+    static guardarCarta(carta){
+        const guardadasJson = localStorage.getItem("cartasGuardadas");
+        let guardadas = guardadasJson ? JSON.parse(guardadasJson) : [];
+        let existe = false;
+        for(let i=0;i<guardadas.length;i++){
+            if(guardadas[i].code === carta.code){
+                existe = true;
+                break;
+            }
+        }
+        if(!existe){
+            guardadas.push(JSON.parse(carta.toJsonString()));
+            localStorage.setItem("cartasGuardadas", JSON.stringify(guardadas));
+            alert("Carta guardada");
+        }else{ 
+            alert("Esa carta ya esta guardada");
+        }
+    }
 }
