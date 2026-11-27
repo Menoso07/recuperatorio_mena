@@ -29,5 +29,31 @@ class Carta{
 
         const palo = document.createElement("p");
         palo.textContent = "Palo: " + this.suit;
+
+        // 6 a
+        const a = document.createElement("a");
+        a.href = this.imagen;
+        a.target = "_blank";
+        const img = document.createElement("img");
+        img.src = this.imagen;
+        img.alt = this.code;
+        a.appendChild(img);
+
+        // 6 b
+        const btnGuardar = document.createElement("button");
+        btnGuardar.textContent = "guardar";
+        btnGuardar.addEventListener("click", ()=>{
+            Carta.guardarCarta(this);
+        });
+
+        div.append(a);
+        div.append(codigo);
+        div.append(valor);
+        div.append(palo);
+        div.append(btnGuardar);
+
+        return div;
     }
+
+    
 }
