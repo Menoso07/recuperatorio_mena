@@ -26,8 +26,9 @@ function mostrarCartasDOM(){
         divCartas.appendChild(elemento);
     }
 
-    cargarCartasGuardadas();
-    mostrarCartasDOM();
 }
+
+cargarCartasGuardadas();
+mostrarCartasDOM();
 
 
