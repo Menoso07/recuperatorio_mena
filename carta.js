@@ -29,5 +29,5 @@ class Carta{
 
         const palo = document.createElement("p");
         palo.textContent = "Palo: " + this.suit;
-
+    }
 }

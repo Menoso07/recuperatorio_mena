@@ -1,0 +1,32 @@
+const CARTAS_POR_PAGINA = 6;
+let deckId = "new";   // la primera vez uso "new" y la api me crea un mazo
+let paginas = [];     // aca guardo las cartas de cada pagina que ya traje
+let paginaActual = -1;
+
+// 4 abc
+function cargarCartas(){
+    fetch(`https://deckofcardsapi.com/api/deck/${deckId}/draw/?count=${CARTAS_POR_PAGINA}`)
+        .then(function(respuesta){
+            return respuesta.json();
+        })
+        .then(function(datos){
+            if(datos.cards.length === 0){
+                alert("No quedan mas cartas en el mazo");
+                return;
+            }
+            deckId = datos.deck_id; // asi las siguientes salen del mismo mazo
+
+            const cartas = [];
+            for(let i=0;i<datos.cards.length;i++){
+                const c = datos.cards[i];
+                cartas.push(new Carta(c.code, c.value, c.suit, c.image));
+            }
+            paginas.push(cartas);
+            paginaActual = paginas.length - 1;
+            mostrarCartas();
+        })
+        .catch(function(error){
+            console.error(error);
+            alert("Error de conexión con la API.");
+        });
+}
