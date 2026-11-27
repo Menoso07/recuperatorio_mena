@@ -25,6 +25,9 @@ function mostrarCartasDOM(){
         const elemento = cartasGuardadas[i].createHtmlElement();
         divCartas.appendChild(elemento);
     }
+
+    cargarCartasGuardadas();
+    mostrarCartasDOM();
 }
 
 
