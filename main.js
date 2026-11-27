@@ -29,4 +29,15 @@ function cargarCartas(){
             console.error(error);
             alert("Error de conexión con la API.");
         });
+
+        
+}
+
+function mostrarCartas(){
+    const contenedor = document.getElementById("cartas");
+    contenedor.innerHTML = "";
+    const cartas = paginas[paginaActual];
+    for(let i=0;i<cartas.length;i++){
+        contenedor.appendChild(cartas[i].createHtmlElement());
+    }
 }
